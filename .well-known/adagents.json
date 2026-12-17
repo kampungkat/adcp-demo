@@ -1,15 +1,9 @@
 {
-  "$schema": "https://adcontextprotocol.org/schemas/v2/adagents.json",
-  "authorized_agents": [
-    {
-      "url": "https://sales-agent.adzymic.ai",
-      "authorized_for": "Authorized for APX",
-      "property_ids": [
-        "tag:apx"
-      ]
-    }
-  ],
-  "last_updated": "2026-01-26T02:34:18.562Z",
+  "$schema": "https://adcontextprotocol.org/schemas/v3/adagents.json",
+  "contact": {
+    "name": "Adzymic",
+    "domain": "adzymic.ai"
+  },
   "properties": [
     {
       "property_id": "demo_publisher",
@@ -26,5 +20,34 @@
         "direct"
       ]
     }
-  ]
+  ],
+  "tags": {
+    "apx": {
+      "name": "APX",
+      "description": "Inventory sold through Adzymic APX"
+    },
+    "direct": {
+      "name": "Direct",
+      "description": "Inventory available as a direct buy from the publisher"
+    }
+  },
+  "authorized_agents": [
+    {
+      "url": "https://sales-agent.adzymic.ai",
+      "authorized_for": "Authorized for APX",
+      "authorization_type": "property_tags",
+      "property_tags": [
+        "apx"
+      ]
+    },
+    {
+      "url": "https://apx.staging-sales-agent.adzymic.ai",
+      "authorized_for": "Authorized for APX (staging / testing)",
+      "authorization_type": "property_tags",
+      "property_tags": [
+        "apx"
+      ]
+    }
+  ],
+  "last_updated": "2026-12-17T00:00:00Z"
 }
